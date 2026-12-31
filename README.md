@@ -1,10 +1,12 @@
+[![Play Dead Reckoning — 31 seconds of World War I and II ship traffic, ONS-5 and the Pacific](media/traffic.gif)](https://dead-reckoning-review-v6.aselton-home.workers.dev/review/#film)
+
+**[▶ Watch with sound · 31 seconds](https://dead-reckoning-review-v6.aselton-home.workers.dev/review/#film)** &nbsp; · &nbsp; **[Explore the live Atlas](https://dead-reckoning-review-v6.aselton-home.workers.dev/)** &nbsp; · &nbsp; [Download HD](https://github.com/jaselton/dead-reckoning-atlas/raw/refs/heads/main/media/ship-traffic.mp4)
+
 # Dead Reckoning Atlas
 
-An interactive study of ship movements during the First and Second World Wars. The project asks what we can reconstruct from naval records and where the evidence runs out.
+Follow the Royal Navy across two world wars, watch convoy ONS-5 cross the North Atlantic and trace American ship movements in the Pacific. Fading trails show recent travel. The film skips a gap in 1940 and includes estimated positions.
 
-[![Royal Navy tracks in the First World War followed by British and American tracks in the Pacific in WWII](media/traffic.gif)](media/ship-traffic.mp4)
-
-**[Watch the 14-second video in HD](https://github.com/jaselton/dead-reckoning-atlas/raw/refs/heads/main/media/ship-traffic.mp4)** · Selected voyages from 1914–1918 and 1943–1945. Turquoise shows Royal Navy traffic and blue shows U.S. Navy traffic. Fading trails show recent movement. The animation includes estimated positions and gaps in coverage.
+[Explore ONS-5 weather](https://dead-reckoning-review-v6.aselton-home.workers.dev/#weather) · [Open the Battle of the Philippine Sea](https://dead-reckoning-review-v6.aselton-home.workers.dev/battle/#case0)
 
 ### Where was Taihō?
 
@@ -27,10 +29,10 @@ Run `node --test` with Node.js 20 or later to check the calculation.
 
 ### Scope and contributions
 
-This first release contains the position comparison. The full animated atlas, archival material and review system remain in private testing.
+This repository contains the standalone position comparison and film. The live Atlas is open to visitors. Reviewer accounts, submissions and archival downloads remain restricted.
 
 If you have evidence for a correction, open an issue with the archive identifier, page or image, original coordinates, time and time zone as written, and your interpretation. Link to public sources. Keep private material and restricted scans out of issues.
 
 ### Film credits
 
-The film animates selected positions with time compression, filtered interpolation and fading trails. Thanks to [oldWeather volunteers](https://oldweather.wordpress.com/results/), [Royal Navy WWII](https://github.com/oldweather/RN-WW2) and [Natural Earth](https://www.naturalearthdata.com/). Contains public sector information licensed under the [Open Government Licence v2.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/2/). U.S. positions adapted from [Teleti and Hawkins, OW WW2, 2023](https://doi.org/10.5281/zenodo.7781108), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The film animates selected positions with time compression, filtered interpolation and fading trails. Convoy routes draw on [Paul Heersink’s WWII Convoy Atlas](https://ww2sunkenships.ca/2025/09/15/the-world-war-ii-convoy-atlas/), convoy reports and German command diaries via [U-boat Archive](https://www.uboatarchive.net/). Thanks to [oldWeather volunteers](https://oldweather.wordpress.com/results/), [Royal Navy WWII](https://github.com/oldweather/RN-WW2) and [Natural Earth](https://www.naturalearthdata.com/). Contains public sector information licensed under the [Open Government Licence v2.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/2/). U.S. positions adapted from [Teleti and Hawkins, OW WW2, 2023](https://doi.org/10.5281/zenodo.7781108), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
