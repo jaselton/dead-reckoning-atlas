@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where was Taihō? | Dead Reckoning Atlas</title>
+<style>
+*{box-sizing:border-box}
+body{background:#071923;color:#f6f1df;font:17px/1.5 system-ui;margin:6vh auto;padding:0 6%;max-width:990px}
+header,output{font:600 16px monospace;letter-spacing:2px;color:#92e5d8}
+h1{font:normal clamp(44px,7vw,76px) Georgia;margin:24px 0}
+p{max-width:65ch;color:#bfd4dc}
+svg{display:block;width:100%;background:#103443;border:1px solid #365762;margin:24px 0}
+fieldset{border:0;padding:0;margin:12px 0;display:flex;flex-wrap:wrap;gap:10px}
+legend{color:#ffd191;padding:0}
+label{flex:1;min-width:120px}
+input,button{display:block;width:100%;padding:10px;border:1px solid #46727c;background:#102934;color:white;font:inherit}
+button{background:#92e5d8;color:#08202a;width:auto;cursor:pointer}
+output{display:block;margin:24px 0;font-size:24px}
+</style>
+<header>DEAD RECKONING ATLAS</header>
+<h1>Where was Taihō?</h1>
+<p>Philippine Sea · 19 June 1944</p>
+<p>USS <i>Albacore</i> reported a range of 1,400 yards, about 0.69 nautical miles. How far apart were the reported firing and hit positions?</p>
+<svg viewBox="0 0 660 250" role="img" aria-label="North-up local plot of the two reported positions">
+  <defs><pattern id="grid" width="33" height="25" patternUnits="userSpaceOnUse">
+    <path d="M33 0H0V25" fill="none" stroke="#33606c"/></pattern></defs>
+  <rect width="660" height="250" fill="url(#grid)"/>
+  <text x="24" y="36" fill="white" font-size="20">N ↑</text>
+  <path id="gap" stroke="#cbe5e4" stroke-dasharray="6 6" stroke-width="2"/>
+  <circle id="sub" r="8" fill="#92e5d8"/>
+  <circle id="carrier" r="6" fill="#ffd191"/>
+</svg>
+<output id="result" aria-live="polite"></output>
+<p>The dashed line shows the separation between reports. It cannot establish a torpedo track. The plot rescales with each change.</p>
+<form>
+  <fieldset><legend style="color:#92e5d8">Albacore · firing</legend>
+    <label>Latitude<input type="number" required min="-90" max="90" step="any" value="12.36666667"></label>
+    <label>Longitude<input type="number" required min="-180" max="180" step="any" value="137.06666667"></label>
+  </fieldset>
+  <fieldset><legend>Taihō · hit</legend>
+    <label>Latitude<input type="number" required min="-90" max="90" step="any" value="12.4"></label>
+    <label>Longitude<input type="number" required min="-180" max="180" step="any" value="137.33333333"></label>
+  </fieldset>
+  <p>Decimal degrees. South and west are negative. See README.md for both source records.</p>
+  <button type="reset">Restore reported positions</button>
+</form>
+<script src="distance.js"></script>
+<script>
+const byId = id => document.getElementById(id);
+function plot() {
+  const [a,b,c,d] = Array.from(document.querySelectorAll('input'), el => el.valueAsNumber);
+  const map = document.querySelector('svg');
+  map.style.display = 'none';
+  let nm;
+  try { nm = distanceNM(a,b,c,d); }
+  catch { byId('result').textContent = 'Check the coordinates'; return; }
+  byId('result').textContent = nm.toFixed(1) + ' nautical miles';
+  if (nm > 300) {
+    byId('result').textContent += ' · outside local plot range';
+    return;
+  }
+  map.style.display = 'block';
+  const dx = ((d-b+540)%360-180)*Math.cos((a+c)*Math.PI/360);
+  const dy = a-c;
+  const scale = Math.min(245/Math.abs(dx), 90/Math.abs(dy), 1e8);
+  const x = dx*scale, y = dy*scale;
+  for (const [id,sign] of [['sub',-1],['carrier',1]]) {
+    byId(id).setAttribute('cx',330+sign*x);
+    byId(id).setAttribute('cy',125+sign*y);
+  }
+  byId('gap').setAttribute('d', 'M'+(330-x)+' '+(125-y)+' L'+(330+x)+' '+(125+y));
+}
+document.forms[0].oninput = plot;
+document.forms[0].onreset = () => requestAnimationFrame(plot);
+plot();
+</script>
+</html>
