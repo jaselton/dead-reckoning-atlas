@@ -91,7 +91,7 @@ output{display:block;margin:24px 0;font-size:24px}
 <script>
 const byId = id => document.getElementById(id);
 function plot() {
-  const [a,b,c,d] = Array.from(document.querySelectorAll('input'), el => el.valueAsNumber);
+  const [a,b,c,d] = Array.from(document.querySelectorAll('form input[type=number]'), el => el.valueAsNumber);
   const map = document.querySelector('svg');
   map.style.display = 'none';
   let nm;
