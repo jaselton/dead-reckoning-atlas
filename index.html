@@ -32,6 +32,49 @@ output{display:block;margin:24px 0;font-size:24px}
 </svg>
 <output id="result" aria-live="polite"></output>
 <p>The dashed line shows the separation between reports. It cannot establish a torpedo track. The plot rescales with each change.</p>
+<details id="loc-sources" style="margin:1.5rem 0;line-height:1.55">
+<summary style="cursor:pointer;color:#91dece">Library of Congress · review source leads</summary>
+<p>Choose a JSON export from loc_search.py. This reads only the selected file on your device. Follow a title to visit the Library. A catalog match alone does not establish a connection.</p>
+<input type="file" accept=".json" aria-label="Library of Congress source list">
+<p role="status"></p><ol></ol>
+</details>
+<script>
+(() => {
+  const box = document.getElementById('loc-sources');
+  const status = box.querySelector('[role=status]'), list = box.querySelector('ol');
+  box.querySelector('input').onchange = async event => {
+    list.replaceChildren();
+    status.textContent = '';
+    const file = event.target.files[0];
+    if (!file) return;
+    try {
+      if (file.size > 5000000) throw Error();
+      const data = JSON.parse(await file.text());
+      if (!Array.isArray(data.records) || data.records.length > 50) throw Error();
+      for (const record of data.records) {
+        const url = new URL(record.url);
+        if (!['https://www.loc.gov','https://loc.gov'].includes(url.origin) || url.username || url.password) throw Error();
+        const row = document.createElement('li'), link = document.createElement('a');
+        link.href = url.href;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.style.color = '#91dece';
+        link.textContent = record.title || record.url;
+        row.append(link, ' · ' + (record.date || 'undated'));
+        const detail = document.createElement('small');
+        const facts = [record.rank, record.unit, record.dates, record.materials].flat().filter(Boolean);
+        detail.textContent = facts.join(' · ');
+        if (facts.length) row.append(document.createElement('br'), detail);
+        list.append(row);
+      }
+      status.textContent = list.children.length + ' source leads loaded locally.';
+    } catch {
+      list.replaceChildren();
+      status.textContent = 'Choose a valid loc_search.py JSON export under 5 MB.';
+    }
+  };
+})();
+</script>
 <form>
   <fieldset><legend style="color:#92e5d8">Albacore · firing</legend>
     <label>Latitude<input type="number" required min="-90" max="90" step="any" value="12.36666667"></label>

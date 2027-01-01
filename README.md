@@ -36,3 +36,18 @@ If you have evidence for a correction, open an issue with the archive identifier
 ### Film credits
 
 The film animates selected positions with time compression, filtered interpolation and fading trails. Convoy routes draw on [Paul Heersink’s WWII Convoy Atlas](https://ww2sunkenships.ca/2025/09/15/the-world-war-ii-convoy-atlas/), convoy reports and German command diaries via [U-boat Archive](https://www.uboatarchive.net/). Thanks to [oldWeather volunteers](https://oldweather.wordpress.com/results/), [Royal Navy WWII](https://github.com/oldweather/RN-WW2) and [Natural Earth](https://www.naturalearthdata.com/). Contains public sector information licensed under the [Open Government Licence v2.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/2/). U.S. positions adapted from [Teleti and Hawkins, OW WW2, 2023](https://doi.org/10.5281/zenodo.7781108), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+## Optional Library of Congress searches
+
+Use Python 3.9+ to search [loc.gov](https://www.loc.gov/apis/json-and-yaml/) for public terms. Only the command contacts the API. It reads no tree, track, DNA or other project data. Do not enter private names. Run from this repository.
+
+```sh
+python3 loc_search.py '"USS Salt Lake City"' --count 5 > ~/loc-leads.json
+python3 loc_search.py '"USS Salt Lake City"' --count 5 --offline --html > ~/loc-leads.html
+```
+
+Open **Library of Congress** in the local index.html and select the JSON file. The list stays local until you follow an item link. Existing exported pages are unchanged. The printable HTML also works independently. Verify identity, original date, provenance and reuse rights before citing a match.
+
+Use `--collection papers` for Chronicling America, or select `maps`, `manuscripts`, `veterans` or `all`. Optional filters include `--dates 1941-03-01/1941-03-31` and `--page 2`. A date filter may hide later oral histories. Each invocation requests one page, with a maximum of 50 results. Only use an export after the command succeeds.
+
+Local cache at `~/.cache/loc-research/DeadReckoning.db` includes query text. Remove the file to clear it. Use `--refresh` for a new response. A shared timestamp spaces outgoing searches by at least five seconds. A challenge, HTTP error or timeout ends the command without automatic retries. Follow the [Library limits](https://www.loc.gov/apis/json-and-yaml/working-within-limits/). Only if approved for this project, set `DEAD_RECKONING_LOC_USER_AGENT` privately in your environment. Never commit an issued identifier or include it in exports.
