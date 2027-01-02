@@ -8,6 +8,12 @@ Follow the Royal Navy across two world wars, watch convoy ONS-5 cross the North 
 
 [Explore ONS-5 weather](https://dead-reckoning-review-v6.aselton-home.workers.dev/#weather) · [Open the Battle of the Philippine Sea](https://dead-reckoning-review-v6.aselton-home.workers.dev/battle/#case0)
 
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="launch-still.webp">
+  <img src="launch.webp" width="100%" alt="Dead Reckoning Atlas. Compare reported positions.">
+</picture>
+
 ### Where was Taihō?
 
 ![A local plot showing the submarine and carrier reports separated by 15.8 nautical miles](media/comparison.png)
